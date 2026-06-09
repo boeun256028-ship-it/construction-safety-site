@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>건설현장 안전교육 웹사이트</title>
+    <meta name="description" content="실무 데이터를 기반으로 구성된 건설현장 필수 안전교육 페이지입니다. 3대 보호구, 3대 재해 예방대책, 비상 응급 처치 요령 및 인터랙티브 퀴즈를 제공합니다.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        /* CSS 변수 설정 - Slate Dark Mode & Safety Yellow */
+        :root {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --bg-card-hover: #334155;
+            --border-color: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            
+            --accent-yellow: #fbbf24;
+            --accent-yellow-hover: #f59e0b;
+            
+            --success-green: #10b981;
+            --danger-red: #ef4444;
+            --info-blue: #3b82f6;
+            
+            --font-outfit: 'Outfit', 'Noto Sans KR', sans-serif;
+            --font-inter: 'Inter', 'Noto Sans KR', sans-serif;
+            
+            --transition-speed: 0.3s;
+        }
+        /* 기본 리셋 및 글로벌 스타일 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: var(--font-inter);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+        /* 헤더 스타일 - 경고 줄무늬 장식 및 메인 슬로건 */
+        header {
+            position: relative;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        /* 건설현장 특유의 안전 경고 스트라이프 바 */
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: repeating-linear-gradient(
+                -45deg,
+                var(--accent-yellow),
+                var(--accent-yellow) 15px,
+                #000000 15px,
+                #000000 30px
+            );
+        }
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .header-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: center;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+        .status-badge {
+            background-color: rgba(16, 185, 129, 0.15);
+            color: var(--success-green);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .header-title-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .header-title-wrapper i {
+            color: var(--accent-yellow);
+            width: 36px;
+            height: 36px;
+        }
+        h1 {
+            font-family: var(--font-outfit);
+            font-weight: 800;
+            font-size: 2.25rem;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+        }
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 800px;
+        }
+        /* 섹션 레이아웃 */
+        section {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        }
+        .section-title {
+            font-family: var(--font-outfit);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+        .section-title i {
+            color: var(--accent-yellow);
+        }
+        /* 1. 필수 개인 보호구 착용 체크 리스트 */
+        .ppe-dashboard {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .progress-container {
+            background-color: rgba(15, 23, 42, 0.6);
+            padding: 1.25rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        .progress-label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .progress-bar-wrapper {
+            background-color: var(--border-color);
+            height: 12px;
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+        .progress-bar {
+            background: linear-gradient(90deg, var(--accent-yellow) 0%, var(--success-green) 100%);
+            height: 100%;
+            width: 0%;
+            border-radius: 9999px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .ppe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .ppe-card {
+            background-color: rgba(15, 23, 42, 0.4);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform var(--transition-speed), border-color var(--transition-speed), box-shadow var(--transition-speed);
+            position: relative;
+            overflow: hidden;
+        }
+        .ppe-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-yellow);
+            box-shadow: 0 8px 24px rgba(251, 191, 36, 0.1);
+        }
+        .ppe-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        .ppe-icon-wrapper {
+            background-color: rgba(251, 191, 36, 0.1);
+            color: var(--accent-yellow);
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(251, 191, 36, 0.2);
+        }
+        .ppe-checkbox {
+            position: relative;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            appearance: none;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            background-color: transparent;
+            transition: all var(--transition-speed);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .ppe-checkbox:checked {
+            background-color: var(--success-green);
+            border-color: var(--success-green);
+        }
+        .ppe-checkbox:checked::after {
+            content: '✓';
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .ppe-card-body h3 {
+            font-family: var(--font-outfit);
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        .ppe-card-body p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+        .ppe-checklist-items {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 0.75rem;
+        }
+        .ppe-checklist-items li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            color: var(--text-primary);
+        }
+        .ppe-checklist-items li i {
+            color: var(--accent-yellow);
+            flex-shrink: 0;
+            margin-top: 0.15rem;
+            width: 14px;
+            height: 14px;
+        }
+        /* 2. 3대 빈발 재해 예방 대책 (Accordion) */
+        .accordion-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .accordion-item {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: rgba(15, 23, 42, 0.3);
+            transition: border-color var(--transition-speed);
+        }
+        .accordion-item:hover {
+            border-color: rgba(251, 191, 36, 0.5);
+        }
+        .accordion-header {
+            padding: 1.25rem 1.5rem;
+            background-color: rgba(30, 41, 59, 0.5);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            transition: background-color var(--transition-speed);
+        }
+        .accordion-header:hover {
+            background-color: rgba(51, 65, 85, 0.4);
+        }
+        .accordion-title-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .accident-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+        }
+        .badge-danger {
+            background-color: rgba(239, 68, 68, 0.2);
+            color: var(--danger-red);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+        }
+        .accordion-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .accordion-arrow {
+            transition: transform var(--transition-speed) ease;
+            color: var(--text-secondary);
+        }
+        .accordion-item.active .accordion-arrow {
+            transform: rotate(180deg);
+            color: var(--accent-yellow);
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background-color: rgba(15, 23, 42, 0.5);
+        }
+        .accordion-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            border-top: 1px solid var(--border-color);
+        }
+        .prevention-step-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        @media (max-width: 768px) {
+            .prevention-step-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .step-box {
+            background-color: rgba(30, 41, 59, 0.4);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        .step-box h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .step-box.danger h4 { color: var(--danger-red); }
+        .step-box.safe h4 { color: var(--success-green); }
+        .step-box ul {
+            list-style: none;
+            padding-left: 0.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        .step-box ul li {
+            position: relative;
+            padding-left: 0.85rem;
+        }
+        .step-box ul li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--text-secondary);
+        }
+        .real-case {
+            background-color: rgba(239, 68, 68, 0.05);
+            border-left: 4px solid var(--danger-red);
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.875rem;
+        }
+        .real-case strong {
+            color: var(--danger-red);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+        .real-case p {
+            color: var(--text-primary);
+        }
+        /* 3. 비상 대피 및 응급 처치 요령 (PASS / CPR) */
+        .emergency-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        @media (max-width: 900px) {
+            .emergency-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .emergency-card {
+            background-color: rgba(15, 23, 42, 0.4);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        .emergency-subtitle {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--accent-yellow);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .pass-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        @media (max-width: 480px) {
+            .pass-steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        .pass-box {
+            background-color: rgba(30, 41, 59, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.75rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        .pass-char {
+            font-family: var(--font-outfit);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent-yellow);
+        }
+        .pass-name {
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .pass-desc {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+        }
+        .cpr-timer-section {
+            background-color: rgba(30, 41, 59, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .cpr-timer-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+        .cpr-timer-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--danger-red);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .cpr-timer-desc {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+        .timer-display {
+            font-family: var(--font-outfit);
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            background-color: rgba(15, 23, 42, 0.8);
+            padding: 0.2rem 0.8rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            min-width: 80px;
+            text-align: center;
+        }
+        .timer-btn {
+            background-color: var(--accent-yellow);
+            color: #0f172a;
+            border: none;
+            border-radius: 6px;
+            padding: 0.5rem 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: background-color var(--transition-speed);
+        }
+        .timer-btn:hover {
+            background-color: var(--accent-yellow-hover);
+        }
+        .timer-btn.running {
+            background-color: var(--danger-red);
+            color: white;
+        }
+        /* 4. 안전 상식 퀴즈 (Interactive Quiz) */
+        .quiz-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .quiz-card {
+            background-color: rgba(15, 23, 42, 0.4);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: none; /* JS를 통해 다이내믹하게 온/오프 */
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .quiz-card.active {
+            display: flex;
+        }
+        .quiz-q-num {
+            font-family: var(--font-outfit);
+            font-weight: 700;
+            font-size: 0.875rem;
+            color: var(--accent-yellow);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .quiz-question {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+        .quiz-option {
+            background-color: rgba(30, 41, 59, 0.4);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        .quiz-option:hover {
+            background-color: rgba(51, 65, 85, 0.5);
+            border-color: var(--accent-yellow);
+        }
+        .quiz-option.correct {
+            background-color: rgba(16, 185, 129, 0.15) !important;
+            border-color: var(--success-green) !important;
+            color: var(--success-green);
+        }
+        .quiz-option.wrong {
+            background-color: rgba(239, 68, 68, 0.15) !important;
+            border-color: var(--danger-red) !important;
+            color: var(--danger-red);
+        }
+        .quiz-feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            display: none;
+        }
+        .quiz-feedback.success {
+            display: block;
+            background-color: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-left: 4px solid var(--success-green);
+        }
+        .quiz-feedback.fail {
+            display: block;
+            background-color: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-left: 4px solid var(--danger-red);
+        }
+        .quiz-nav-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 1rem;
+        }
+        .quiz-next-btn {
+            background-color: var(--accent-yellow);
+            color: #0f172a;
+            border: none;
+            border-radius: 6px;
+            padding: 0.6rem 1.5rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color var(--transition-speed);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .quiz-next-btn:hover {
+            background-color: var(--accent-yellow-hover);
+        }
+        /* 퀴즈 결과 화면 */
+        .quiz-result-screen {
+            display: none;
+            background-color: rgba(15, 23, 42, 0.4);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2.5rem;
+            text-align: center;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .quiz-result-screen.active {
+            display: flex;
+        }
+        .certificate-icon {
+            color: var(--accent-yellow);
+            width: 72px;
+            height: 72px;
+        }
+        .score-big {
+            font-family: var(--font-outfit);
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--accent-yellow);
+        }
+        .certificate-frame {
+            border: 2px dashed rgba(251, 191, 36, 0.4);
+            padding: 1.5rem;
+            border-radius: 8px;
+            background-color: rgba(30, 41, 59, 0.3);
+            width: 100%;
+            max-width: 450px;
+        }
+        .certificate-title {
+            font-family: var(--font-outfit);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        .certificate-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        /* 푸터 스타일 */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.5rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- 헤더 영역 -->
+    <header id="safety-header">
+        <div class="header-content">
+            <div class="header-meta">
+                <span class="status-badge"><i data-lucide="shield-check"></i> 현장 상태: 안전관리 가동 중</span>
+                <span><i data-lucide="calendar" style="width:14px;height:14px;vertical-align:-2px;margin-right:4px;"></i> 오늘자 교육 현황</span>
+            </div>
+            <div class="header-title-wrapper">
+                <i data-lucide="hard-hat"></i>
+                <h1>건설현장을 알아보자</h1>
+            </div>
+            <p class="subtitle">
+                건설현장의 안전은 올바른 보호구 착용과 사고 유형별 위험요인 이해에서 시작됩니다. 안전장비, 사고 유형, 응급조치, 안전 퀴즈를 통해 현장 안전수칙을 쉽게 학습할 수 있도록 구성했습니다.
+            </p>
+        </div>
+    </header>
+    <!-- 1. 필수 개인 보호구 체크리스트 섹션 -->
+    <section id="section-ppe">
+        <h2 class="section-title"><i data-lucide="user-check"></i> 1. 작업 전 필수 안전장비 자가진단</h2>
+        <div class="ppe-dashboard">
+            <!-- 진행률 표시 바 -->
+            <div class="progress-container">
+                <div class="progress-header">
+                    <span class="progress-label"><i data-lucide="gauge"></i> 오늘의 개인 안전 준비율</span>
+                    <span class="progress-label" id="progress-percent">0% 준비 완료</span>
+                </div>
+                <div class="progress-bar-wrapper">
+                    <div class="progress-bar" id="safety-progress-bar"></div>
+                </div>
+            </div>
+            <!-- 보호구 카드 그리드 -->
+            <div class="ppe-grid">
+                <div class="ppe-card" id="card-helmet">
+                    <div>
+                        <div class="ppe-card-header">
+                            <div class="ppe-icon-wrapper"><i data-lucide="hard-hat"></i></div>
+                            <input type="checkbox" class="ppe-checkbox" id="chk-helmet" onchange="updateProgress()">
+                        </div>
+                        <div class="ppe-card-body">
+                            <h3>안전모 (Safety Helmet)</h3>
+                            <p>머리를 낙하물과 충격으로부터 보호하는 기본 보호구입니다.</p>
+                            <ul class="ppe-checklist-items">
+                                <li><i data-lucide="check-circle-2"></i> 모든 건설현장 작업 시 반드시 착용</li>
+                                <li><i data-lucide="check-circle-2"></i> 착용 전 균열과 파손 여부 확인</li>
+                                <li><i data-lucide="check-circle-2"></i> 턱끈을 단단히 체결하고 충격 받은 안전모는 교체</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="ppe-card" id="card-goggles">
+                    <div>
+                        <div class="ppe-card-header">
+                            <div class="ppe-icon-wrapper"><i data-lucide="glasses"></i></div>
+                            <input type="checkbox" class="ppe-checkbox" id="chk-goggles" onchange="updateProgress()">
+                        </div>
+                        <div class="ppe-card-body">
+                            <h3>보안경 (Safety Goggles)</h3>
+                            <p>눈을 먼지, 파편, 불꽃으로부터 보호합니다.</p>
+                            <ul class="ppe-checklist-items">
+                                <li><i data-lucide="check-circle-2"></i> 절단, 연마, 드릴 작업 시 반드시 착용</li>
+                                <li><i data-lucide="check-circle-2"></i> 먼지 발생 작업에서는 이물질 유입 방지</li>
+                                <li><i data-lucide="check-circle-2"></i> 렌즈 흠집이 심하면 시야 확보를 위해 교체</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="ppe-card" id="card-mask">
+                    <div>
+                        <div class="ppe-card-header">
+                            <div class="ppe-icon-wrapper"><i data-lucide="wind"></i></div>
+                            <input type="checkbox" class="ppe-checkbox" id="chk-mask" onchange="updateProgress()">
+                        </div>
+                        <div class="ppe-card-body">
+                            <h3>방진마스크 (Dust Mask)</h3>
+                            <p>호흡기를 먼지와 유해물질로부터 보호합니다.</p>
+                            <ul class="ppe-checklist-items">
+                                <li><i data-lucide="check-circle-2"></i> 콘크리트 절단과 철거 작업 시 착용</li>
+                                <li><i data-lucide="check-circle-2"></i> 작업 전 필터와 밀착 상태 확인</li>
+                                <li><i data-lucide="check-circle-2"></i> 오염되거나 손상된 마스크는 즉시 교체</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="ppe-card" id="card-gloves">
+                    <div>
+                        <div class="ppe-card-header">
+                            <div class="ppe-icon-wrapper"><i data-lucide="hand"></i></div>
+                            <input type="checkbox" class="ppe-checkbox" id="chk-gloves" onchange="updateProgress()">
+                        </div>
+                        <div class="ppe-card-body">
+                            <h3>작업용 장갑 (Work Gloves)</h3>
+                            <p>손을 베임, 찔림, 화상으로부터 보호합니다.</p>
+                            <ul class="ppe-checklist-items">
+                                <li><i data-lucide="check-circle-2"></i> 자재 운반과 철근 작업 시 필수 착용</li>
+                                <li><i data-lucide="check-circle-2"></i> 유리와 금속 작업에서는 절단 방지 장갑 사용</li>
+                                <li><i data-lucide="check-circle-2"></i> 찢어짐과 마모 여부를 작업 전 점검</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="ppe-card" id="card-shoes">
+                    <div>
+                        <div class="ppe-card-header">
+                            <div class="ppe-icon-wrapper"><i data-lucide="footprints"></i></div>
+                            <input type="checkbox" class="ppe-checkbox" id="chk-shoes" onchange="updateProgress()">
+                        </div>
+                        <div class="ppe-card-body">
+                            <h3>안전화 (Safety Shoes)</h3>
+                            <p>발을 낙하물과 날카로운 물체로부터 보호합니다.</p>
+                            <ul class="ppe-checklist-items">
+                                <li><i data-lucide="check-circle-2"></i> 못, 철근, 자재가 많은 현장에서 필수 착용</li>
+                                <li><i data-lucide="check-circle-2"></i> 미끄럼 방지 기능으로 넘어짐 사고 예방</li>
+                                <li><i data-lucide="check-circle-2"></i> 밑창 마모와 앞코 손상 여부 확인</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="ppe-card" id="card-vest">
+                    <div>
+                        <div class="ppe-card-header">
+                            <div class="ppe-icon-wrapper"><i data-lucide="traffic-cone"></i></div>
+                            <input type="checkbox" class="ppe-checkbox" id="chk-vest" onchange="updateProgress()">
+                        </div>
+                        <div class="ppe-card-body">
+                            <h3>안전조끼 (Safety Vest)</h3>
+                            <p>작업자의 위치를 쉽게 식별하도록 합니다.</p>
+                            <ul class="ppe-checklist-items">
+                                <li><i data-lucide="check-circle-2"></i> 차량과 중장비 이동 구역에서 충돌 위험 감소</li>
+                                <li><i data-lucide="check-circle-2"></i> 야간과 어두운 공간 작업 시 시인성 확보</li>
+                                <li><i data-lucide="check-circle-2"></i> 반사띠 오염이나 손상 여부 확인</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="ppe-card" id="card-belt">
+                    <div>
+                        <div class="ppe-card-header">
+                            <div class="ppe-icon-wrapper"><i data-lucide="shield-alert"></i></div>
+                            <input type="checkbox" class="ppe-checkbox" id="chk-belt" onchange="updateProgress()">
+                        </div>
+                        <div class="ppe-card-body">
+                            <h3>안전벨트 (Safety Belt)</h3>
+                            <p>고소 작업 중 추락 시 몸을 지지하여 사고를 방지합니다.</p>
+                            <ul class="ppe-checklist-items">
+                                <li><i data-lucide="check-circle-2"></i> 2m 이상 고소 작업 시 반드시 착용</li>
+                                <li><i data-lucide="check-circle-2"></i> 비계와 철골 작업에서는 생명줄과 함께 사용</li>
+                                <li><i data-lucide="check-circle-2"></i> 걸이 위치와 체결 상태를 작업 전 확인</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- 2. 3대 다발 재해 유형 및 예방 대책 섹션 (아코디언) -->
+    <section id="section-accident">
+        <h2 class="section-title"><i data-lucide="alert-triangle"></i> 2. 건설현장 주요 사고 유형 및 예방 대책</h2>
+        <div class="accordion-container">
+            <div class="accordion-item" id="acc-fall">
+                <div class="accordion-header" onclick="toggleAccordion('acc-fall')">
+                    <div class="accordion-title-wrapper">
+                        <span class="accident-badge badge-danger">빈도: 매우 높음</span>
+                        <span class="accordion-title">추락 사고</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="accordion-arrow"></i>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <div class="prevention-step-grid">
+                            <div class="step-box danger">
+                                <h4><i data-lucide="x-circle"></i> 주요 위험 요인</h4>
+                                <ul>
+                                    <li>안전벨트 미착용</li>
+                                    <li>난간과 작업발판 미설치</li>
+                                    <li>미끄러운 작업 환경 또는 개구부 방호 미흡</li>
+                                </ul>
+                            </div>
+                            <div class="step-box safe">
+                                <h4><i data-lucide="check-circle"></i> 예방 및 통제 대책</h4>
+                                <ul>
+                                    <li>2m 이상 고소 작업 시 안전벨트 착용</li>
+                                    <li>안전난간과 작업발판 설치 상태 확인</li>
+                                    <li>개구부 덮개 설치 및 작업 전 바닥 정리</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="real-case">
+                            <strong>⚠️ 핵심 설명</strong>
+                            <p>높은 곳에서 떨어지는 사고로 사망률이 매우 높으므로 고소작업 전 보호구와 발판 상태를 반드시 확인해야 합니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item" id="acc-drop">
+                <div class="accordion-header" onclick="toggleAccordion('acc-drop')">
+                    <div class="accordion-title-wrapper">
+                        <span class="accident-badge badge-danger">빈도: 높음</span>
+                        <span class="accordion-title">낙하물 사고</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="accordion-arrow"></i>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <div class="prevention-step-grid">
+                            <div class="step-box danger">
+                                <h4><i data-lucide="x-circle"></i> 주요 위험 요인</h4>
+                                <ul>
+                                    <li>안전모 미착용</li>
+                                    <li>자재 고정 불량</li>
+                                    <li>공구 방치 및 상하 동시 작업</li>
+                                </ul>
+                            </div>
+                            <div class="step-box safe">
+                                <h4><i data-lucide="check-circle"></i> 예방 및 통제 대책</h4>
+                                <ul>
+                                    <li>안전모 착용 상태 확인</li>
+                                    <li>자재와 공구 고정 및 정리</li>
+                                    <li>낙하 위험구역 출입 통제</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="real-case">
+                            <strong>⚠️ 핵심 설명</strong>
+                            <p>위에서 떨어진 자재나 공구에 맞는 사고로, 상하 동시 작업과 자재 고정 상태를 철저히 관리해야 합니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item" id="acc-jam">
+                <div class="accordion-header" onclick="toggleAccordion('acc-jam')">
+                    <div class="accordion-title-wrapper">
+                        <span class="accident-badge badge-danger">빈도: 높음</span>
+                        <span class="accordion-title">끼임 사고</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="accordion-arrow"></i>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <div class="prevention-step-grid">
+                            <div class="step-box danger">
+                                <h4><i data-lucide="x-circle"></i> 주요 위험 요인</h4>
+                                <ul>
+                                    <li>중장비 접근 통제 미흡</li>
+                                    <li>회전체 기계 정비 중 전원 미차단</li>
+                                    <li>작업자 부주의와 안전거리 미확보</li>
+                                </ul>
+                            </div>
+                            <div class="step-box safe">
+                                <h4><i data-lucide="check-circle"></i> 예방 및 통제 대책</h4>
+                                <ul>
+                                    <li>장비 작업 반경 내 접근 금지</li>
+                                    <li>정비 전 전원 차단 및 LOTO 조치</li>
+                                    <li>작업 전 신호수와 주변 작업자 확인</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="real-case">
+                            <strong>⚠️ 핵심 설명</strong>
+                            <p>기계나 구조물 사이에 신체가 끼이는 사고로, 장비 작업 반경과 전원 차단 여부 확인이 핵심입니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item" id="acc-collision">
+                <div class="accordion-header" onclick="toggleAccordion('acc-collision')">
+                    <div class="accordion-title-wrapper">
+                        <span class="accident-badge badge-danger">빈도: 보통</span>
+                        <span class="accordion-title">충돌 사고</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="accordion-arrow"></i>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <div class="prevention-step-grid">
+                            <div class="step-box danger">
+                                <h4><i data-lucide="x-circle"></i> 주요 위험 요인</h4>
+                                <ul>
+                                    <li>시야 확보 부족</li>
+                                    <li>신호수 미배치</li>
+                                    <li>안전조끼 미착용으로 인한 식별 곤란</li>
+                                </ul>
+                            </div>
+                            <div class="step-box safe">
+                                <h4><i data-lucide="check-circle"></i> 예방 및 통제 대책</h4>
+                                <ul>
+                                    <li>중장비 이동 구간 신호수 배치</li>
+                                    <li>안전조끼 착용으로 작업자 위치 식별</li>
+                                    <li>장비 후진·선회 반경 출입 통제</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="real-case">
+                            <strong>⚠️ 핵심 설명</strong>
+                            <p>장비나 차량과 작업자가 부딪히는 사고로, 작업자 식별과 신호체계가 중요합니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item" id="acc-collapse">
+                <div class="accordion-header" onclick="toggleAccordion('acc-collapse')">
+                    <div class="accordion-title-wrapper">
+                        <span class="accident-badge badge-danger">빈도: 높음</span>
+                        <span class="accordion-title">붕괴 사고</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="accordion-arrow"></i>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <div class="prevention-step-grid">
+                            <div class="step-box danger">
+                                <h4><i data-lucide="x-circle"></i> 주요 위험 요인</h4>
+                                <ul>
+                                    <li>지반 불안정</li>
+                                    <li>비계와 거푸집 부실 설치</li>
+                                    <li>설계 및 시공 기준 미준수</li>
+                                </ul>
+                            </div>
+                            <div class="step-box safe">
+                                <h4><i data-lucide="check-circle"></i> 예방 및 통제 대책</h4>
+                                <ul>
+                                    <li>작업 전 지반과 구조물 상태 점검</li>
+                                    <li>비계·거푸집 지지대 고정 상태 확인</li>
+                                    <li>작업 하중 초과 및 임의 해체 금지</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="real-case">
+                            <strong>⚠️ 핵심 설명</strong>
+                            <p>구조물, 비계, 거푸집 또는 지반이 무너지며 발생하는 사고로, 설치 상태와 지반 상태 점검이 필요합니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item" id="acc-suffocation">
+                <div class="accordion-header" onclick="toggleAccordion('acc-suffocation')">
+                    <div class="accordion-title-wrapper">
+                        <span class="accident-badge badge-danger">빈도: 보통</span>
+                        <span class="accordion-title">질식 사고</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="accordion-arrow"></i>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <div class="prevention-step-grid">
+                            <div class="step-box danger">
+                                <h4><i data-lucide="x-circle"></i> 주요 위험 요인</h4>
+                                <ul>
+                                    <li>맨홀, 피트, 탱크, 정화조 등 밀폐공간 출입</li>
+                                    <li>산소와 유해가스 농도 측정 미흡</li>
+                                    <li>환기 부족 및 감시인 미배치</li>
+                                </ul>
+                            </div>
+                            <div class="step-box safe">
+                                <h4><i data-lucide="check-circle"></i> 예방 및 통제 대책</h4>
+                                <ul>
+                                    <li>출입 전 산소·유해가스 농도 측정</li>
+                                    <li>작업 전과 작업 중 지속 환기</li>
+                                    <li>감시인 배치 및 구조 시 보호장비 착용</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="real-case">
+                            <strong>⚠️ 핵심 설명</strong>
+                            <p>밀폐공간에서 산소 부족이나 유해가스로 발생하는 사고로, 작업 전 측정과 환기가 가장 중요합니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- 3. 비상 대피 및 응급 처치 요령 섹션 -->
+    <section id="section-emergency">
+        <h2 class="section-title"><i data-lucide="shield-alert"></i> 3. 비상 대응 프로토콜 및 응급 처치 요령</h2>
+        <div class="emergency-grid">
+            
+            <!-- 소화기 사용법 카드 -->
+            <div class="emergency-card">
+                <span class="emergency-subtitle"><i data-lucide="flame"></i> 초기 소방: 소화기 사용 PASS 원칙</span>
+                <p style="font-size:0.875rem;color:var(--text-secondary);margin-bottom:1rem;">
+                    화재 발생 시 소방대 도착 전 1분 이내 초기 진압이 생명을 구합니다. 아래 4단계를 숙지하십시오.
+                </p>
+                <div class="pass-steps">
+                    <div class="pass-box">
+                        <span class="pass-char">P</span>
+                        <span class="pass-name">Pull (핀 뽑기)</span>
+                        <span class="pass-desc">안전핀을 단단히 뽑습니다.</span>
+                    </div>
+                    <div class="pass-box">
+                        <span class="pass-char">A</span>
+                        <span class="pass-name">Aim (조준)</span>
+                        <span class="pass-desc">노즐을 바람 등지고 불로 조준.</span>
+                    </div>
+                    <div class="pass-box">
+                        <span class="pass-char">S</span>
+                        <span class="pass-name">Squeeze (움켜쥐기)</span>
+                        <span class="pass-desc">손잡이를 강하게 쥡니다.</span>
+                    </div>
+                    <div class="pass-box">
+                        <span class="pass-char">S</span>
+                        <span class="pass-name">Sweep (쓸기)</span>
+                        <span class="pass-desc">빗자루 쓸듯 좌우로 뿜습니다.</span>
+                    </div>
+                </div>
+            </div>
+            <!-- CPR 타이머 카드 -->
+            <div class="emergency-card">
+                <span class="emergency-subtitle"><i data-lucide="heart-pulse"></i> 응급 처치: CPR 4분 골든타임</span>
+                <p style="font-size:0.875rem;color:var(--text-secondary);margin-bottom:1rem;">
+                    사고 발생 시 즉시 작업을 중지하고, 119 신고와 관리자 보고 후 추가 사고 위험을 제거해야 합니다. 심정지 환자는 4분 이내 심폐소생술이 중요합니다.
+                </p>
+                <!-- 골든타임 모의 타이머 위젯 -->
+                <div class="cpr-timer-section">
+                    <div class="cpr-timer-info">
+                        <span class="cpr-timer-title"><i data-lucide="timer"></i> 골든타임 타이머</span>
+                        <span class="cpr-timer-desc">시뮬레이션을 켜고 압박을 시작하세요.</span>
+                    </div>
+                    <div class="timer-display" id="cpr-timer-time">04:00</div>
+                    <button class="timer-btn" id="cpr-timer-btn" onclick="toggleCprTimer()">타이머 시작</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 공사별 주의사항 섹션 -->
+    <section id="section-work">
+        <h2 class="section-title"><i data-lucide="construction"></i> 4. 공사별 주의사항</h2>
+        <div class="accordion-container">
+            
+<div class="accordion-item" id="work-structure">
+  <div class="accordion-header" onclick="toggleAccordion('work-structure')">
+    <div class="accordion-title-wrapper">
+      <span class="accident-badge badge-danger">구조</span>
+      <span class="accordion-title">구조 공사</span>
+    </div>
+    <i data-lucide="chevron-down" class="accordion-arrow"></i>
+  </div>
+  <div class="accordion-content">
+    <div class="accordion-body">
+      <div class="prevention-step-grid">
+        <div class="step-box safe">
+<h4><i data-lucide="check-circle"></i> 철근콘크리트</h4>
+<ul><li>철근 찔림과 절단 위험에 주의합니다.</li><li>거푸집 붕괴 가능성을 작업 전 확인합니다.</li><li>콘크리트 타설 중 추락과 미끄럼을 조심합니다.</li><li>안전모, 장갑, 안전화를 반드시 착용합니다.</li></ul>
+</div><div class="step-box safe">
+<h4><i data-lucide="check-circle"></i> 철골</h4>
+<ul><li>고소작업 중 추락 위험이 가장 큽니다.</li><li>자재 인양 시 낙하물 사고를 조심합니다.</li><li>작업 반경 내 접근을 통제해야 합니다.</li><li>안전벨트와 생명줄 체결 상태를 확인합니다.</li></ul>
+</div><div class="step-box safe">
+<h4><i data-lucide="check-circle"></i> 거푸집</h4>
+<ul><li>거푸집 지지대와 고정 상태를 확인합니다.</li><li>설치 불량은 붕괴 사고로 이어질 수 있습니다.</li><li>해체 작업 시 낙하물과 협착에 주의합니다.</li><li>무리한 적재와 임의 해체를 금지합니다.</li></ul>
+</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="accordion-item" id="work-foundation">
+  <div class="accordion-header" onclick="toggleAccordion('work-foundation')">
+    <div class="accordion-title-wrapper">
+      <span class="accident-badge badge-danger">기초</span>
+      <span class="accordion-title">기초 공사</span>
+    </div>
+    <i data-lucide="chevron-down" class="accordion-arrow"></i>
+  </div>
+  <div class="accordion-content">
+    <div class="accordion-body">
+      <div class="prevention-step-grid">
+        <div class="step-box safe">
+<h4><i data-lucide="check-circle"></i> 토공사</h4>
+<ul><li>굴착면 붕괴와 매몰 사고를 조심합니다.</li><li>중장비 작업 반경 내 접근을 금지합니다.</li><li>지반 상태와 흙막이 설치 상태를 확인합니다.</li><li>신호수 배치로 장비 충돌을 예방합니다.</li></ul>
+</div><div class="step-box safe">
+<h4><i data-lucide="check-circle"></i> 기초공사</h4>
+<ul><li>굴착부 주변 붕괴 위험을 확인합니다.</li><li>장비 작업 반경 내 출입을 통제합니다.</li><li>철근 돌출부와 개구부를 표시합니다.</li><li>작업 전 지반과 배수 상태를 점검합니다.</li></ul>
+</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="accordion-item" id="work-finish">
+  <div class="accordion-header" onclick="toggleAccordion('work-finish')">
+    <div class="accordion-title-wrapper">
+      <span class="accident-badge badge-danger">마감</span>
+      <span class="accordion-title">마감 공사</span>
+    </div>
+    <i data-lucide="chevron-down" class="accordion-arrow"></i>
+  </div>
+  <div class="accordion-content">
+    <div class="accordion-body">
+      <div class="prevention-step-grid">
+        <div class="step-box safe">
+<h4><i data-lucide="check-circle"></i> 미장</h4>
+<ul><li>바닥 미끄럼 사고를 주의합니다.</li><li>분진 흡입을 줄이기 위해 마스크를 착용합니다.</li><li>장시간 반복 작업으로 인한 피로를 관리합니다.</li><li>작업 후 바닥과 공구를 정리합니다.</li></ul>
+</div><div class="step-box safe">
+<h4><i data-lucide="check-circle"></i> 타일</h4>
+<ul><li>절단기 사용 중 손 베임을 조심합니다.</li><li>파손된 자재로 인한 상해를 주의합니다.</li><li>분진 발생 시 보안경과 마스크를 착용합니다.</li><li>바닥 미끄럼과 넘어짐을 예방합니다.</li></ul>
+</div><div class="step-box safe">
+<h4><i data-lucide="check-circle"></i> 도장</h4>
+<ul><li>유기용제 흡입을 막기 위해 환기를 확보합니다.</li><li>화기 주변 작업을 금지합니다.</li><li>밀폐공간 작업 시 질식 위험을 확인합니다.</li><li>방진마스크와 보호장갑을 착용합니다.</li></ul>
+</div><div class="step-box safe">
+<h4><i data-lucide="check-circle"></i> 방수</h4>
+<ul><li>화학물질 접촉을 조심합니다.</li><li>작업면 미끄럼 사고를 예방합니다.</li><li>화기 사용 시 화재 위험을 확인합니다.</li><li>보호장갑과 마스크를 착용합니다.</li></ul>
+</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="accordion-item" id="work-facility">
+  <div class="accordion-header" onclick="toggleAccordion('work-facility')">
+    <div class="accordion-title-wrapper">
+      <span class="accident-badge badge-danger">설비</span>
+      <span class="accordion-title">설비 공사</span>
+    </div>
+    <i data-lucide="chevron-down" class="accordion-arrow"></i>
+  </div>
+  <div class="accordion-content">
+    <div class="accordion-body">
+      <div class="prevention-step-grid">
+        <div class="step-box safe">
+<h4><i data-lucide="check-circle"></i> 전기</h4>
+<ul><li>감전과 누전 사고를 가장 주의합니다.</li><li>임시배선 불량은 화재 위험이 큽니다.</li><li>전선 노출 여부를 작업 전 확인합니다.</li><li>누전차단기와 절연장갑을 사용합니다.</li></ul>
+</div><div class="step-box safe">
+<h4><i data-lucide="check-circle"></i> 설비</h4>
+<ul><li>회전체 접촉과 협착 사고를 조심합니다.</li><li>중량물 이동 중 충돌 위험을 확인합니다.</li><li>배관과 장비 설치 시 손 끼임을 주의합니다.</li><li>작업 전 장비 전원을 차단합니다.</li></ul>
+</div><div class="step-box safe">
+<h4><i data-lucide="check-circle"></i> 소방</h4>
+<ul><li>배관 작업 중 낙하와 협착을 주의합니다.</li><li>고소작업 시 안전벨트를 착용합니다.</li><li>압력 시험 중 파손 위험을 확인합니다.</li><li>작업구역 출입을 통제합니다.</li></ul>
+</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="accordion-item" id="work-etc">
+  <div class="accordion-header" onclick="toggleAccordion('work-etc')">
+    <div class="accordion-title-wrapper">
+      <span class="accident-badge badge-danger">기타</span>
+      <span class="accordion-title">기타 공사</span>
+    </div>
+    <i data-lucide="chevron-down" class="accordion-arrow"></i>
+  </div>
+  <div class="accordion-content">
+    <div class="accordion-body">
+      <div class="prevention-step-grid">
+        <div class="step-box safe">
+<h4><i data-lucide="check-circle"></i> 조경</h4>
+<ul><li>절단기와 예초기 사용 중 비산물을 주의합니다.</li><li>장비 접촉 사고를 예방합니다.</li><li>보안경과 장갑을 착용합니다.</li><li>작업 반경 내 접근을 통제합니다.</li></ul>
+</div><div class="step-box safe">
+<h4><i data-lucide="check-circle"></i> 도로</h4>
+<ul><li>차량 통행 구간에서 충돌 사고를 조심합니다.</li><li>중장비 접근과 후진 사고를 주의합니다.</li><li>안전조끼와 신호수를 배치합니다.</li><li>작업구간을 라바콘으로 분리합니다.</li></ul>
+</div><div class="step-box safe">
+<h4><i data-lucide="check-circle"></i> 지붕</h4>
+<ul><li>미끄럼과 추락 위험이 매우 큽니다.</li><li>안전벨트와 작업발판을 반드시 확인합니다.</li><li>강풍이나 비 오는 날 작업을 피합니다.</li><li>개구부와 가장자리 접근을 통제합니다.</li></ul>
+</div><div class="step-box safe">
+<h4><i data-lucide="check-circle"></i> 외장 / 내장</h4>
+<ul><li>외부 비계 작업 중 추락을 주의합니다.</li><li>낙하물로 인한 하부 작업자 피해를 막습니다.</li><li>전동공구 사용 중 절상을 조심합니다.</li><li>작업 후 통로를 정리합니다.</li></ul>
+</div>
+      </div>
+    </div>
+  </div>
+</div>
+        </div>
+    </section>
+
+
+
+    <!-- 5. 안전장비 착용법 영상 섹션 -->
+    <section id="section-video-training">
+        <h2 class="section-title"><i data-lucide="video"></i> 5. 안전장비 착용법 영상</h2>
+        <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:1.5rem;">
+            안전장비별 착용 방법 영상을 바로 재생할 수 있도록 구성했습니다. 안전모 영상은 Hugging Face 링크로 테스트 연결되어 있습니다.
+        </p>
+        <div class="emergency-grid">
+            
+            <div class="emergency-card">
+                <span class="emergency-subtitle"><i data-lucide="play-circle"></i> 안전모</span>
+                <p style="font-size:0.875rem;color:var(--text-secondary);margin-bottom:1rem;">
+                    안전모 착용 전 점검과 올바른 착용 방법을 확인합니다.
+                </p>
+                <video controls preload="none" playsinline style="width:100%;border-radius:12px;border:1px solid var(--border-color);background:#000;">
+                    <source src="https://huggingface.co/datasets/qksrkdnjdy/construction-safety-training/resolve/main/helmet-video.mp4" type="video/mp4">
+                    브라우저가 영상을 지원하지 않습니다.
+                </video>
+            </div>
+            <div class="emergency-card">
+                <span class="emergency-subtitle"><i data-lucide="play-circle"></i> 보안경</span>
+                <p style="font-size:0.875rem;color:var(--text-secondary);margin-bottom:1rem;">
+                    눈을 먼지, 파편, 불꽃으로부터 보호하는 착용법을 확인합니다.
+                </p>
+                <video controls preload="none" playsinline style="width:100%;border-radius:12px;border:1px solid var(--border-color);background:#000;">
+                    <source src="goggles-video.mp4" type="video/mp4">
+                    브라우저가 영상을 지원하지 않습니다.
+                </video>
+            </div>
+            <div class="emergency-card">
+                <span class="emergency-subtitle"><i data-lucide="play-circle"></i> 방진마스크</span>
+                <p style="font-size:0.875rem;color:var(--text-secondary);margin-bottom:1rem;">
+                    분진 작업 시 마스크 밀착과 착용 상태를 확인합니다.
+                </p>
+                <video controls preload="none" playsinline style="width:100%;border-radius:12px;border:1px solid var(--border-color);background:#000;">
+                    <source src="mask-video.mp4" type="video/mp4">
+                    브라우저가 영상을 지원하지 않습니다.
+                </video>
+            </div>
+            <div class="emergency-card">
+                <span class="emergency-subtitle"><i data-lucide="play-circle"></i> 작업용 장갑</span>
+                <p style="font-size:0.875rem;color:var(--text-secondary);margin-bottom:1rem;">
+                    손 베임, 찔림, 화상 예방을 위한 장갑 착용법을 확인합니다.
+                </p>
+                <video controls preload="none" playsinline style="width:100%;border-radius:12px;border:1px solid var(--border-color);background:#000;">
+                    <source src="gloves-video.mp4" type="video/mp4">
+                    브라우저가 영상을 지원하지 않습니다.
+                </video>
+            </div>
+            <div class="emergency-card">
+                <span class="emergency-subtitle"><i data-lucide="play-circle"></i> 안전화</span>
+                <p style="font-size:0.875rem;color:var(--text-secondary);margin-bottom:1rem;">
+                    낙하물과 날카로운 물체로부터 발을 보호하는 안전화 착용법을 확인합니다.
+                </p>
+                <video controls preload="none" playsinline style="width:100%;border-radius:12px;border:1px solid var(--border-color);background:#000;">
+                    <source src="shoes-video.mp4" type="video/mp4">
+                    브라우저가 영상을 지원하지 않습니다.
+                </video>
+            </div>
+            <div class="emergency-card">
+                <span class="emergency-subtitle"><i data-lucide="play-circle"></i> 안전조끼</span>
+                <p style="font-size:0.875rem;color:var(--text-secondary);margin-bottom:1rem;">
+                    작업자 식별과 충돌 예방을 위한 안전조끼 착용법을 확인합니다.
+                </p>
+                <video controls preload="none" playsinline style="width:100%;border-radius:12px;border:1px solid var(--border-color);background:#000;">
+                    <source src="vest-video.mp4" type="video/mp4">
+                    브라우저가 영상을 지원하지 않습니다.
+                </video>
+            </div>
+            <div class="emergency-card">
+                <span class="emergency-subtitle"><i data-lucide="play-circle"></i> 안전벨트</span>
+                <p style="font-size:0.875rem;color:var(--text-secondary);margin-bottom:1rem;">
+                    고소작업 시 추락 예방을 위한 안전벨트 사용법을 확인합니다.
+                </p>
+                <video controls preload="none" playsinline style="width:100%;border-radius:12px;border:1px solid var(--border-color);background:#000;">
+                    <source src="belt-video.mp4" type="video/mp4">
+                    브라우저가 영상을 지원하지 않습니다.
+                </video>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- 푸터 영역 -->
+    <footer>
+        <p>본 안전교육 가이드는 한국산업안전보건공단(KOSHA) 및 고용노동부 고시 건설 안전 기술 기준을 기초로 작성되었습니다.</p>
+        <p>&copy; 2026 건설 안전 보건 포털. 안전 최우선 현장 구현.</p>
+    </footer>
+</div>
+<script>
+    // Lucide Icons 초기화
+    lucide.createIcons();
+    // 1. 개인 보호구 진단 진행바 제어
+    function updateProgress() {
+        const checkBoxes = [
+            document.getElementById('chk-helmet'),
+            document.getElementById('chk-goggles'),
+            document.getElementById('chk-mask'),
+            document.getElementById('chk-gloves'),
+            document.getElementById('chk-shoes'),
+            document.getElementById('chk-vest'),
+            document.getElementById('chk-belt')
+        ];
+        
+        const cards = [
+            document.getElementById('card-helmet'),
+            document.getElementById('card-goggles'),
+            document.getElementById('card-mask'),
+            document.getElementById('card-gloves'),
+            document.getElementById('card-shoes'),
+            document.getElementById('card-vest'),
+            document.getElementById('card-belt')
+        ];
+        
+        let checkedCount = 0;
+        checkBoxes.forEach((cb, index) => {
+            if (cb.checked) {
+                checkedCount++;
+                cards[index].style.borderColor = 'var(--success-green)';
+                cards[index].style.boxShadow = '0 8px 24px rgba(16, 185, 129, 0.1)';
+            } else {
+                cards[index].style.borderColor = 'var(--border-color)';
+                cards[index].style.boxShadow = 'none';
+            }
+        });
+        
+        const progressPercent = Math.round((checkedCount / checkBoxes.length) * 100);
+        const progressBar = document.getElementById('safety-progress-bar');
+        const progressLabel = document.getElementById('progress-percent');
+        
+        progressBar.style.width = `${progressPercent}%`;
+        progressLabel.innerText = `${progressPercent}% 준비 완료`;
+        
+        if (progressPercent === 100) {
+            progressLabel.innerHTML = `<span style="color:var(--success-green);font-weight:700;"><i data-lucide="check" style="width:14px;height:14px;vertical-align:-2px;"></i> 100% 착용 완료! 현장 진입 가능</span>`;
+        } else {
+            progressLabel.innerText = `${progressPercent}% 준비 완료`;
+        }
+    }
+    // 2. 아코디언 메뉴 동작
+    function toggleAccordion(itemId) {
+        const item = document.getElementById(itemId);
+        const content = item.querySelector('.accordion-content');
+        const isActive = item.classList.contains('active');
+        
+        // 모든 아코디언을 먼저 닫음 (싱글 오픈형 아코디언 구현)
+        document.querySelectorAll('.accordion-item').forEach(el => {
+            el.classList.remove('active');
+            el.querySelector('.accordion-content').style.maxHeight = null;
+        });
+        
+        if (!isActive) {
+            item.classList.add('active');
+            // 패딩과 보더 크기를 반영하여 실시간 컨텐츠 높이 산출
+            content.style.maxHeight = content.scrollHeight + "px";
+        }
+    }
+    // 3. CPR 타이머 동작
+    let cprInterval = null;
+    let cprTimeLeft = 240; // 4분 (240초)
+    
+    function toggleCprTimer() {
+        const btn = document.getElementById('cpr-timer-btn');
+        const display = document.getElementById('cpr-timer-time');
+        
+        if (cprInterval) {
+            // 타이머 중지
+            clearInterval(cprInterval);
+            cprInterval = null;
+            btn.innerText = "타이머 시작";
+            btn.classList.remove('running');
+        } else {
+            // 타이머 시작
+            btn.innerText = "중지";
+            btn.classList.add('running');
+            cprInterval = setInterval(() => {
+                cprTimeLeft--;
+                if (cprTimeLeft <= 0) {
+                    clearInterval(cprInterval);
+                    cprInterval = null;
+                    display.innerText = "00:00";
+                    display.style.color = 'var(--danger-red)';
+                    btn.innerText = "시간 초과";
+                    btn.disabled = true;
+                } else {
+                    const mins = Math.floor(cprTimeLeft / 60).toString().padStart(2, '0');
+                    const secs = (cprTimeLeft % 60).toString().padStart(2, '0');
+                    display.innerText = `${mins}:${secs}`;
+                }
+            }, 1000);
+        }
+    }
+
+</script>
+</body>
+</html>
