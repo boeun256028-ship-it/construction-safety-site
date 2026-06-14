@@ -1258,11 +1258,139 @@
 
 
 
-    <!-- 5. 안전장비 착용법 영상 섹션 -->
+    <!-- 5. 작업환경별 주의사항 섹션 -->
+    <section id="section-work-environment">
+        <h2 class="section-title"><i data-lucide="cloud-sun"></i> 5. 작업환경별 주의사항</h2>
+        <div class="accordion-container">
+
+            <div class="accordion-item" id="env-night">
+                <div class="accordion-header" onclick="toggleAccordion('env-night')">
+                    <div class="accordion-title-wrapper">
+                        <span class="accident-badge badge-danger">야간</span>
+                        <span class="accordion-title">야간작업</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="accordion-arrow"></i>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <div class="prevention-step-grid">
+                            <div class="step-box danger">
+                                <h4><i data-lucide="x-circle"></i> 주요 위험 요인</h4>
+                                <ul>
+                                    <li>조명 부족으로 인한 추락, 충돌, 끼임 위험 증가</li>
+                                    <li>작업자와 장비 식별 곤란</li>
+                                    <li>야간 피로 누적으로 인한 집중력 저하</li>
+                                    <li>임시전기와 조명설비 사용에 따른 감전 및 화재 위험</li>
+                                </ul>
+                            </div>
+                            <div class="step-box safe">
+                                <h4><i data-lucide="check-circle"></i> 예방 및 통제 대책</h4>
+                                <ul>
+                                    <li>작업 전 조명시설, 작업발판, 안전통로를 점검합니다.</li>
+                                    <li>안전모, 안전화, 야광반사조끼 등 식별 가능한 보호구를 착용합니다.</li>
+                                    <li>장비 이동구간에는 경광등과 점멸등을 설치하고 신호수를 배치합니다.</li>
+                                    <li>작업 전 신호체계와 비상 대피요령을 작업자에게 주지시킵니다.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="real-case">
+                            <strong>⚠️ 핵심 설명</strong>
+                            <p>야간작업은 시야 확보가 어렵기 때문에 조명, 반사표지, 신호수 배치가 가장 중요합니다. 작업자는 반드시 지정된 안전통로를 이용하고, 관리감독자는 작업 전 조명과 전기설비 상태를 확인해야 합니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item" id="env-winter">
+                <div class="accordion-header" onclick="toggleAccordion('env-winter')">
+                    <div class="accordion-title-wrapper">
+                        <span class="accident-badge badge-danger">동절기</span>
+                        <span class="accordion-title">동절기 작업</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="accordion-arrow"></i>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <div class="prevention-step-grid">
+                            <div class="step-box danger">
+                                <h4><i data-lucide="x-circle"></i> 주요 위험 요인</h4>
+                                <ul>
+                                    <li>눈, 결빙, 미끄러운 작업발판으로 인한 떨어짐 사고</li>
+                                    <li>거푸집, 동바리, 개구부 주변 무너짐 위험</li>
+                                    <li>갈탄, 난로, 열풍기 사용에 따른 중독 및 질식 위험</li>
+                                    <li>용접·용단 작업 중 불티로 인한 화재 위험</li>
+                                    <li>저온 노출로 인한 한랭질환 발생 가능성</li>
+                                </ul>
+                            </div>
+                            <div class="step-box safe">
+                                <h4><i data-lucide="check-circle"></i> 예방 및 통제 대책</h4>
+                                <ul>
+                                    <li>추락위험 장소에는 작업발판, 안전난간, 개구부 덮개를 설치합니다.</li>
+                                    <li>거푸집과 동바리는 구조검토 후 조립도를 작성하고 기준에 따라 설치합니다.</li>
+                                    <li>갈탄 대신 열풍기를 사용하고, 출입 전 가스농도를 측정합니다.</li>
+                                    <li>용접 작업 시 불티비산 방지조치와 소화기를 준비합니다.</li>
+                                    <li>따뜻한 옷, 따뜻한 물, 따뜻한 쉼터를 제공하고 한랭질환 의심 시 즉시 119에 신고합니다.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="real-case">
+                            <strong>⚠️ 핵심 설명</strong>
+                            <p>동절기에는 떨어짐, 무너짐, 중독·질식, 화재, 한랭질환이 주요 위험요인입니다. 작업 전 결빙 상태와 구조물 지지 상태를 확인하고, 난방기구 사용 시 환기와 화재 예방 조치를 함께 실시해야 합니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item" id="env-summer">
+                <div class="accordion-header" onclick="toggleAccordion('env-summer')">
+                    <div class="accordion-title-wrapper">
+                        <span class="accident-badge badge-danger">하절기</span>
+                        <span class="accordion-title">하절기 작업</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="accordion-arrow"></i>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <div class="prevention-step-grid">
+                            <div class="step-box danger">
+                                <h4><i data-lucide="x-circle"></i> 주요 위험 요인</h4>
+                                <ul>
+                                    <li>집중호우로 인한 침수, 굴착면 붕괴, 매몰 위험</li>
+                                    <li>태풍과 강풍으로 인한 자재 낙하 및 장비 전도 위험</li>
+                                    <li>비로 인한 철골·발판 미끄러짐과 추락 위험</li>
+                                    <li>배선과 전기설비에 빗물이 유입되어 발생하는 감전 위험</li>
+                                    <li>고온 환경으로 인한 온열질환 발생 가능성</li>
+                                </ul>
+                            </div>
+                            <div class="step-box safe">
+                                <h4><i data-lucide="check-circle"></i> 예방 및 통제 대책</h4>
+                                <ul>
+                                    <li>호우 예보 시 작업을 중지하고 대피계획을 수립합니다.</li>
+                                    <li>양수기, 배수로, 긴급복구 장비를 준비하고 굴착면과 사면을 보강합니다.</li>
+                                    <li>강풍 전 시설물과 자재 결속 상태를 점검하고 낙하위험 장소 출입을 통제합니다.</li>
+                                    <li>누전차단기 설치, 접지, 절연보호구 착용으로 감전을 예방합니다.</li>
+                                    <li>물, 그늘, 휴식을 제공하고 보냉장구와 응급조치 체계를 마련합니다.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="real-case">
+                            <strong>⚠️ 핵심 설명</strong>
+                            <p>하절기에는 장마, 태풍, 폭염으로 인해 침수·붕괴·감전·온열질환 위험이 동시에 증가합니다. 기상예보를 수시로 확인하고, 작업 중 위험이 발생하면 즉시 작업을 중지하고 안전한 장소로 대피해야 합니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <!-- 6. 안전장비 착용법 영상 섹션 -->
     <section id="section-video-training">
-        <h2 class="section-title"><i data-lucide="video"></i> 5. 안전장비 착용법 영상</h2>
+        <h2 class="section-title"><i data-lucide="video"></i> 6. 안전장비 착용법 영상</h2>
         <p style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:1.5rem;">
-            안전장비별 착용 방법 영상을 바로 재생할 수 있도록 구성했습니다. 안전모 영상은 Hugging Face 링크로 테스트 연결되어 있습니다.
+            안전장비별 착용 방법 영상을 바로 재생할 수 있도록 구성했습니다. 영상은 Hugging Face 링크로 연결되어 있습니다.
         </p>
         <div class="emergency-grid">
             
