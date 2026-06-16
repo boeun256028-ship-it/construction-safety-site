@@ -414,7 +414,7 @@
         .real-case p {
             color: var(--text-primary);
         }
-        /* 3. 비상 대피 및 응급 처치 요령 (PASS / CPR) */
+        /* 3. 비상 대피 및 응급 처치 요령 */
         .emergency-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -475,64 +475,6 @@
         .pass-desc {
             font-size: 0.7rem;
             color: var(--text-secondary);
-        }
-        .cpr-timer-section {
-            background-color: rgba(30, 41, 59, 0.6);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 1rem;
-            margin-top: 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-        }
-        .cpr-timer-info {
-            display: flex;
-            flex-direction: column;
-            gap: 0.2rem;
-        }
-        .cpr-timer-title {
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: var(--danger-red);
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-        .cpr-timer-desc {
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-        }
-        .timer-display {
-            font-family: var(--font-outfit);
-            font-size: 1.75rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            background-color: rgba(15, 23, 42, 0.8);
-            padding: 0.2rem 0.8rem;
-            border-radius: 6px;
-            border: 1px solid var(--border-color);
-            min-width: 80px;
-            text-align: center;
-        }
-        .timer-btn {
-            background-color: var(--accent-yellow);
-            color: #0f172a;
-            border: none;
-            border-radius: 6px;
-            padding: 0.5rem 1rem;
-            font-weight: 700;
-            cursor: pointer;
-            font-size: 0.85rem;
-            transition: background-color var(--transition-speed);
-        }
-        .timer-btn:hover {
-            background-color: var(--accent-yellow-hover);
-        }
-        .timer-btn.running {
-            background-color: var(--danger-red);
-            color: white;
         }
         /* 4. 안전 상식 퀴즈 (Interactive Quiz) */
         .quiz-container {
@@ -1070,7 +1012,7 @@
     <!-- 3. 비상 대피 및 응급 처치 요령 섹션 -->
     <section id="section-emergency">
         <h2 class="section-title"><i data-lucide="shield-alert"></i> 3. 비상 대응 프로토콜 및 응급 처치 요령</h2>
-        <div class="emergency-grid">
+        <div class="emergency-grid" style="grid-template-columns:1fr;">
             
             <!-- 소화기 사용법 카드 -->
             <div class="emergency-card">
@@ -1101,22 +1043,288 @@
                     </div>
                 </div>
             </div>
-            <!-- CPR 타이머 카드 -->
-            <div class="emergency-card">
-                <span class="emergency-subtitle"><i data-lucide="heart-pulse"></i> 응급 처치: CPR 4분 골든타임</span>
-                <p style="font-size:0.875rem;color:var(--text-secondary);margin-bottom:1rem;">
-                    사고 발생 시 즉시 작업을 중지하고, 119 신고와 관리자 보고 후 추가 사고 위험을 제거해야 합니다. 심정지 환자는 4분 이내 심폐소생술이 중요합니다.
-                </p>
-                <!-- 골든타임 모의 타이머 위젯 -->
-                <div class="cpr-timer-section">
-                    <div class="cpr-timer-info">
-                        <span class="cpr-timer-title"><i data-lucide="timer"></i> 골든타임 타이머</span>
-                        <span class="cpr-timer-desc">시뮬레이션을 켜고 압박을 시작하세요.</span>
+        </div>
+
+        <!-- 건설현장 사고별 응급처치 -->
+        <div style="margin-top:2rem;">
+            <h3 style="font-family:var(--font-outfit);font-size:1.25rem;font-weight:700;margin-bottom:1rem;display:flex;align-items:center;gap:0.6rem;">
+                <i data-lucide="briefcase-medical" style="color:var(--accent-yellow);"></i> 건설현장 사고별 응급처치
+            </h3>
+
+            <div class="real-case" style="margin-bottom:1rem;">
+                <strong>🚨 공통 초기 대응</strong>
+                <p>작업을 즉시 중지하고 전기·기계·가스·붕괴 등 2차 위험을 먼저 차단합니다. 119에 현장 위치와 사고 유형을 알리고, 환자의 의식과 정상 호흡을 확인합니다. 정상 호흡이 없으면 즉시 가슴압박을 시작하고 자동심장충격기(AED)를 요청합니다. 화재·붕괴 등 즉각적인 위험이 없는 한 추락·충돌 환자를 함부로 옮기지 않습니다.</p>
+            </div>
+
+            <div class="accordion-container">
+                <div class="accordion-item" id="firstaid-fall">
+                    <div class="accordion-header" onclick="toggleAccordion('firstaid-fall')">
+                        <div class="accordion-title-wrapper">
+                            <span class="accident-badge badge-danger">외상</span>
+                            <span class="accordion-title">추락·충돌·낙하물 사고</span>
+                        </div>
+                        <i data-lucide="chevron-down" class="accordion-arrow"></i>
                     </div>
-                    <div class="timer-display" id="cpr-timer-time">04:00</div>
-                    <button class="timer-btn" id="cpr-timer-btn" onclick="toggleCprTimer()">타이머 시작</button>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <div class="prevention-step-grid">
+                                <div class="step-box safe">
+                                    <h4><i data-lucide="check-circle"></i> 즉시 조치</h4>
+                                    <ul>
+                                        <li>119에 신고하고 의식과 호흡을 계속 확인합니다.</li>
+                                        <li>머리·목·척추 손상을 의심하여 발견한 자세 그대로 안정시킵니다.</li>
+                                        <li>외부 출혈은 깨끗한 거즈나 천으로 지속적으로 직접 압박합니다.</li>
+                                        <li>정상 호흡이 없으면 가슴압박과 AED를 시행합니다.</li>
+                                    </ul>
+                                </div>
+                                <div class="step-box danger">
+                                    <h4><i data-lucide="x-circle"></i> 금지 및 주의</h4>
+                                    <ul>
+                                        <li>환자를 일으켜 세우거나 걷게 하지 않습니다.</li>
+                                        <li>목을 돌리거나 허리를 굽히는 등 자세를 함부로 바꾸지 않습니다.</li>
+                                        <li>구토가 예상되거나 현장이 위험한 경우에는 119의 지시에 따라 움직입니다.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item" id="firstaid-bleeding">
+                    <div class="accordion-header" onclick="toggleAccordion('firstaid-bleeding')">
+                        <div class="accordion-title-wrapper">
+                            <span class="accident-badge badge-danger">지혈</span>
+                            <span class="accordion-title">심한 출혈·베임·절단 사고</span>
+                        </div>
+                        <i data-lucide="chevron-down" class="accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <div class="prevention-step-grid">
+                                <div class="step-box safe">
+                                    <h4><i data-lucide="check-circle"></i> 즉시 조치</h4>
+                                    <ul>
+                                        <li>가능하면 장갑을 착용하고 상처를 깨끗한 거즈나 천으로 강하게 직접 압박합니다.</li>
+                                        <li>피가 스며들면 기존 거즈를 떼지 말고 그 위에 새 거즈를 덧대어 계속 압박합니다.</li>
+                                        <li>절단된 신체 부위는 깨끗한 거즈로 감싸 밀봉 봉투에 넣고, 그 봉투를 얼음물이 든 다른 봉투에 넣어 함께 이송합니다.</li>
+                                        <li>환자를 눕히고 보온하며 즉시 119에 신고합니다.</li>
+                                    </ul>
+                                </div>
+                                <div class="step-box danger">
+                                    <h4><i data-lucide="x-circle"></i> 금지 및 주의</h4>
+                                    <ul>
+                                        <li>상처에 박힌 물체를 임의로 빼지 않습니다.</li>
+                                        <li>절단 부위를 물이나 얼음에 직접 담그지 않습니다.</li>
+                                        <li>상처에 지혈제, 가루약, 연고 등을 임의로 뿌리지 않습니다.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item" id="firstaid-fracture">
+                    <div class="accordion-header" onclick="toggleAccordion('firstaid-fracture')">
+                        <div class="accordion-title-wrapper">
+                            <span class="accident-badge badge-danger">고정</span>
+                            <span class="accordion-title">골절·끼임 사고</span>
+                        </div>
+                        <i data-lucide="chevron-down" class="accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <div class="prevention-step-grid">
+                                <div class="step-box safe">
+                                    <h4><i data-lucide="check-circle"></i> 즉시 조치</h4>
+                                    <ul>
+                                        <li>기계의 비상정지장치를 작동하고 전원을 차단하여 2차 끼임을 방지합니다.</li>
+                                        <li>골절이 의심되는 부위는 발견한 자세 그대로 부목이나 단단한 물체로 고정합니다.</li>
+                                        <li>부목은 손상 부위의 위·아래 관절까지 포함하도록 고정하고, 고정 전후 혈액순환을 확인합니다.</li>
+                                        <li>출혈이 있으면 직접 압박하되 튀어나온 뼈는 누르지 않습니다.</li>
+                                    </ul>
+                                </div>
+                                <div class="step-box danger">
+                                    <h4><i data-lucide="x-circle"></i> 금지 및 주의</h4>
+                                    <ul>
+                                        <li>골절 부위를 억지로 펴거나 뼈를 맞추지 않습니다.</li>
+                                        <li>끼인 환자를 무리하게 잡아당기거나 기계를 임의로 역회전시키지 않습니다.</li>
+                                        <li>환자에게 음식이나 음료를 주지 않습니다.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item" id="firstaid-crush">
+                    <div class="accordion-header" onclick="toggleAccordion('firstaid-crush')">
+                        <div class="accordion-title-wrapper">
+                            <span class="accident-badge badge-danger">구조</span>
+                            <span class="accordion-title">붕괴·깔림·압궤 사고</span>
+                        </div>
+                        <i data-lucide="chevron-down" class="accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <div class="prevention-step-grid">
+                                <div class="step-box safe">
+                                    <h4><i data-lucide="check-circle"></i> 즉시 조치</h4>
+                                    <ul>
+                                        <li>추가 붕괴 가능성을 확인하고 위험구역의 작업자를 즉시 대피시킵니다.</li>
+                                        <li>119에 매몰 위치, 인원, 구조물 상태를 정확히 알립니다.</li>
+                                        <li>안전하게 접근할 수 있는 경우 의식과 호흡을 확인하고, 노출된 출혈 부위를 압박합니다.</li>
+                                        <li>구조 후 정상 호흡이 없으면 즉시 가슴압박과 AED를 시행합니다.</li>
+                                    </ul>
+                                </div>
+                                <div class="step-box danger">
+                                    <h4><i data-lucide="x-circle"></i> 금지 및 주의</h4>
+                                    <ul>
+                                        <li>지지되지 않은 구조물이나 토사를 임의로 제거하지 않습니다.</li>
+                                        <li>장시간 눌린 환자를 비전문가가 급하게 끌어내지 않습니다.</li>
+                                        <li>구조대가 도착할 때까지 현장 출입을 통제합니다.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item" id="firstaid-electric">
+                    <div class="accordion-header" onclick="toggleAccordion('firstaid-electric')">
+                        <div class="accordion-title-wrapper">
+                            <span class="accident-badge badge-danger">전기</span>
+                            <span class="accordion-title">감전 사고</span>
+                        </div>
+                        <i data-lucide="chevron-down" class="accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <div class="prevention-step-grid">
+                                <div class="step-box safe">
+                                    <h4><i data-lucide="check-circle"></i> 즉시 조치</h4>
+                                    <ul>
+                                        <li>차단기·플러그 등으로 전원을 먼저 차단합니다.</li>
+                                        <li>전원 차단이 어려우면 마른 나무막대나 절연재로 전원과 환자를 분리합니다.</li>
+                                        <li>의식과 호흡을 확인하고 정상 호흡이 없으면 즉시 가슴압박과 AED를 시행합니다.</li>
+                                        <li>화상 부위는 깨끗한 거즈로 덮고, 증상이 가벼워 보여도 병원 진료를 받도록 합니다.</li>
+                                    </ul>
+                                </div>
+                                <div class="step-box danger">
+                                    <h4><i data-lucide="x-circle"></i> 금지 및 주의</h4>
+                                    <ul>
+                                        <li>전원이 차단되기 전에 환자를 맨손으로 만지지 않습니다.</li>
+                                        <li>젖은 물체나 금속 물체를 구조에 사용하지 않습니다.</li>
+                                        <li>감전 후 추락했을 가능성이 있으면 척추 손상을 의심해 함부로 움직이지 않습니다.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item" id="firstaid-burn">
+                    <div class="accordion-header" onclick="toggleAccordion('firstaid-burn')">
+                        <div class="accordion-title-wrapper">
+                            <span class="accident-badge badge-danger">냉각</span>
+                            <span class="accordion-title">화상·화재 사고</span>
+                        </div>
+                        <i data-lucide="chevron-down" class="accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <div class="prevention-step-grid">
+                                <div class="step-box safe">
+                                    <h4><i data-lucide="check-circle"></i> 즉시 조치</h4>
+                                    <ul>
+                                        <li>불길과 열원에서 환자를 안전한 곳으로 이동시킵니다.</li>
+                                        <li>화상 부위를 흐르는 깨끗한 시원한 물로 충분히 식힙니다.</li>
+                                        <li>반지·시계 등 조이는 물건은 붓기 전에 제거하되, 피부에 붙은 옷은 떼지 않습니다.</li>
+                                        <li>식힌 뒤 멸균 거즈나 깨끗한 비점착성 천으로 느슨하게 덮고 중증 화상은 119에 신고합니다.</li>
+                                    </ul>
+                                </div>
+                                <div class="step-box danger">
+                                    <h4><i data-lucide="x-circle"></i> 금지 및 주의</h4>
+                                    <ul>
+                                        <li>얼음을 직접 대거나 물집을 터뜨리지 않습니다.</li>
+                                        <li>연고, 기름, 된장, 소주 등 민간요법을 바르지 않습니다.</li>
+                                        <li>넓은 화상이나 얼굴·기도 화상은 지체하지 말고 전문 치료를 받습니다.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item" id="firstaid-suffocation">
+                    <div class="accordion-header" onclick="toggleAccordion('firstaid-suffocation')">
+                        <div class="accordion-title-wrapper">
+                            <span class="accident-badge badge-danger">호흡</span>
+                            <span class="accordion-title">질식·유해가스 노출 사고</span>
+                        </div>
+                        <i data-lucide="chevron-down" class="accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <div class="prevention-step-grid">
+                                <div class="step-box safe">
+                                    <h4><i data-lucide="check-circle"></i> 즉시 조치</h4>
+                                    <ul>
+                                        <li>즉시 119에 신고하고 밀폐공간 주변의 출입을 통제합니다.</li>
+                                        <li>외부에서 안전하게 가능한 경우 환기를 실시하고 가스 공급원을 차단합니다.</li>
+                                        <li>공기호흡기·송기마스크와 구조장비를 갖춘 훈련된 구조자가 구조하도록 합니다.</li>
+                                        <li>구조된 환자를 신선한 공기가 있는 곳으로 옮기고 정상 호흡이 없으면 가슴압박과 AED를 시행합니다.</li>
+                                    </ul>
+                                </div>
+                                <div class="step-box danger">
+                                    <h4><i data-lucide="x-circle"></i> 금지 및 주의</h4>
+                                    <ul>
+                                        <li>보호구 없이 재해자를 구하러 밀폐공간에 들어가지 않습니다.</li>
+                                        <li>가연성 가스가 의심되면 전기 스위치나 점화원을 조작하지 않습니다.</li>
+                                        <li>환자가 의식을 회복해도 유해가스 노출 시 의료기관의 평가를 받습니다.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item" id="firstaid-eye">
+                    <div class="accordion-header" onclick="toggleAccordion('firstaid-eye')">
+                        <div class="accordion-title-wrapper">
+                            <span class="accident-badge badge-danger">세척</span>
+                            <span class="accordion-title">눈의 화학물질·분진 노출</span>
+                        </div>
+                        <i data-lucide="chevron-down" class="accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <div class="prevention-step-grid">
+                                <div class="step-box safe">
+                                    <h4><i data-lucide="check-circle"></i> 즉시 조치</h4>
+                                    <ul>
+                                        <li>눈꺼풀을 벌리고 생리식염수 또는 깨끗한 흐르는 물로 즉시 충분히 씻습니다.</li>
+                                        <li>콘택트렌즈가 쉽게 빠지는 경우 세척 중 제거합니다.</li>
+                                        <li>화학물질의 제품명이나 물질안전보건자료(SDS)를 확인해 의료진에게 전달합니다.</li>
+                                        <li>세척 후 통증·충혈·시야 이상이 있으면 즉시 안과나 응급실로 이동합니다.</li>
+                                    </ul>
+                                </div>
+                                <div class="step-box danger">
+                                    <h4><i data-lucide="x-circle"></i> 금지 및 주의</h4>
+                                    <ul>
+                                        <li>눈을 비비거나 중화제를 임의로 사용하지 않습니다.</li>
+                                        <li>박힌 이물질을 억지로 빼지 않습니다.</li>
+                                        <li>세척을 위해 병원 이동을 늦추지 말고 현장에서 즉시 세척을 시작합니다.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
+
+            <p style="font-size:0.78rem;color:var(--text-secondary);margin-top:1rem;line-height:1.6;">
+                ※ 본 내용은 현장 초기 대응을 위한 교육용 요약입니다. 실제 사고에서는 119 구급대원의 지시를 우선하며, 전문 교육을 받지 않은 사람은 무리한 구조나 의료행위를 하지 않습니다. 자료 기준: 한국산업안전보건공단, 소방청·소방본부, 질병관리청 국가건강정보포털, 중앙응급의료센터(E-Gen), 국민건강보험공단.
+            </p>
         </div>
     </section>
 
@@ -1543,42 +1751,6 @@
             content.style.maxHeight = content.scrollHeight + "px";
         }
     }
-    // 3. CPR 타이머 동작
-    let cprInterval = null;
-    let cprTimeLeft = 240; // 4분 (240초)
-    
-    function toggleCprTimer() {
-        const btn = document.getElementById('cpr-timer-btn');
-        const display = document.getElementById('cpr-timer-time');
-        
-        if (cprInterval) {
-            // 타이머 중지
-            clearInterval(cprInterval);
-            cprInterval = null;
-            btn.innerText = "타이머 시작";
-            btn.classList.remove('running');
-        } else {
-            // 타이머 시작
-            btn.innerText = "중지";
-            btn.classList.add('running');
-            cprInterval = setInterval(() => {
-                cprTimeLeft--;
-                if (cprTimeLeft <= 0) {
-                    clearInterval(cprInterval);
-                    cprInterval = null;
-                    display.innerText = "00:00";
-                    display.style.color = 'var(--danger-red)';
-                    btn.innerText = "시간 초과";
-                    btn.disabled = true;
-                } else {
-                    const mins = Math.floor(cprTimeLeft / 60).toString().padStart(2, '0');
-                    const secs = (cprTimeLeft % 60).toString().padStart(2, '0');
-                    display.innerText = `${mins}:${secs}`;
-                }
-            }, 1000);
-        }
-    }
-
 </script>
 </body>
 </html>
